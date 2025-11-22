@@ -1,6 +1,7 @@
 import os
 import numpy as np
 from PIL import Image
+import tensorflow as tf
 from tensorflow.keras.applications import ResNet50
 from tensorflow.keras.applications.resnet50 import preprocess_input
 from sklearn.metrics.pairwise import cosine_similarity
@@ -63,7 +64,12 @@ class DetectorDuplicados:
             
             if features is not None:
                 self.embeddings[filename] = features
-                self.imagenes_propiedades[id_propiedad].append(filename)
+                self.imagenes_propiedades[id_propiedad].append((correlativo, filename))
+        
+        # Ordenar imágenes por correlativo
+        for prop_id in self.imagenes_propiedades:
+            self.imagenes_propiedades[prop_id].sort(key=lambda x: x[0])
+            self.imagenes_propiedades[prop_id] = [img for _, img in self.imagenes_propiedades[prop_id]]
         
         fin = time.time()
         duracion = fin - inicio
@@ -98,7 +104,7 @@ class DetectorDuplicados:
                 if prop2 in propiedades_duplicadas:
                     continue
 
-                # Solo usar primera imagen de prop1
+                # Usar imagen _0 de prop1 (primera en lista ordenada)
                 if self.imagenes_propiedades[prop1]:
                     img1 = self.imagenes_propiedades[prop1][0]
                     
