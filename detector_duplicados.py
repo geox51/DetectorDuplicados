@@ -1,7 +1,6 @@
 import os
 import numpy as np
 from PIL import Image
-import tensorflow as tf
 from tensorflow.keras.applications import ResNet50
 from tensorflow.keras.applications.resnet50 import preprocess_input
 from sklearn.metrics.pairwise import cosine_similarity
